@@ -22,72 +22,52 @@ I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
 I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
 I (69) boot:  2 factory          factory app      00 00 00010000 00100000
 I (75) boot: End of partition table
-I (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0b550h ( 46416) map
-I (95) esp_image: segment 1: paddr=0001b578 vaddr=3fc91500 size=0326ch ( 12908) load
-I (98) esp_image: segment 2: paddr=0001e7ec vaddr=40374000 size=0182ch (  6188) load
-I (102) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1569ch ( 87708) map
-I (124) esp_image: segment 4: paddr=000356c4 vaddr=4037582c size=0bc10h ( 48144) load
-I (136) esp_image: segment 5: paddr=000412dc vaddr=50000000 size=00024h (    36) load
-I (142) boot: Loaded app from partition at offset 0x10000
-I (142) boot: Disabling RNG early entropy source...
-I (154) cpu_start: Multicore app
-I (162) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
-I (163) cpu_start: Pro cpu start user code
-I (163) cpu_start: cpu freq: 160000000 Hz
-I (164) app_init: Application information:
-I (168) app_init: Project name:     module3_lesson3
-I (173) app_init: App version:      b367375-dirty
-I (177) app_init: Compile time:     Nov  1 2026 18:19:20
-I (182) app_init: ELF file SHA256:  d398fde55...
-I (186) app_init: ESP-IDF:          v6.1
-I (190) efuse_init: Min chip rev:     v0.0
-I (194) efuse_init: Max chip rev:     v0.99 
-I (198) efuse_init: Chip rev:         v0.2
-I (202) heap_init: Initializing. RAM available for dynamic allocation:
-I (208) heap_init: At 3FC952F0 len 00054420 (337 KiB): RAM
-I (213) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
-I (218) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
-I (224) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
-I (230) spi_flash: detected chip: boya
-I (232) spi_flash: flash io: dio
-W (235) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
-I (248) sleep_gpio: Configure to isolate all GPIO pins in sleep state
-I (254) sleep_gpio: Enable automatic switching of GPIO sleep configuration
-I (261) main_task: Started on CPU0
-I (281) main_task: Calling app_main()
-I (281) buzzer_synth: Синтезатор на 3 клавіші (C/D/E на GPIO5/6/7), зумер на GPIO2, тік 50 мс
-I (281) buzzer_synth: app_main() завершено; таймер працює далі
-I (291) main_task: Returned from app_main()
-I (331) buzzer_synth: Демо, прохід 1: Jingle Bells
-I (331) buzzer_synth: t=50 мс  нота 330 Гц
-I (831) buzzer_synth: t=550 мс  нота 330 Гц
-I (1331) buzzer_synth: t=1050 мс  нота 330 Гц
-I (2331) buzzer_synth: t=2050 мс  нота 330 Гц
-I (2831) buzzer_synth: t=2550 мс  нота 330 Гц
-I (3331) buzzer_synth: t=3050 мс  нота 330 Гц
-I (4331) buzzer_synth: t=4050 мс  нота 330 Гц
-I (4831) buzzer_synth: t=4550 мс  нота 392 Гц
-I (5331) buzzer_synth: t=5050 мс  нота 262 Гц
-I (6081) buzzer_synth: t=5800 мс  нота 294 Гц
-I (6331) buzzer_synth: t=6050 мс  нота 330 Гц
-I (10331) buzzer_synth: Демо дограно за 200 тіків, найдовший тік 605 мкс. Синтезатор готовий: кнопки C/D/E або клавіші c, d, e; p — демо
-I (11031) buzzer_synth: t=10750 мс  нота 262 Гц
-I (11431) buzzer_synth: t=11150 мс  нота 294 Гц
-I (11831) buzzer_synth: t=11550 мс  нота 330 Гц
-I (12631) buzzer_synth: t=12350 мс  нота 262 Гц
-I (13031) buzzer_synth: t=12750 мс  нота 294 Гц
-I (13481) buzzer_synth: t=13200 мс  нота 330 Гц
-I (14231) buzzer_synth: t=13950 мс  нота 262 Гц
-I (14631) buzzer_synth: t=14350 мс  нота 294 Гц
-I (15031) buzzer_synth: t=14750 мс  нота 330 Гц
-I (16181) buzzer_synth: Зіграно: C D E C D E C D E
-I (17031) buzzer_synth: Демо, прохід 2: Jingle Bells
-I (17031) buzzer_synth: t=16750 мс  нота 330 Гц
-I (17531) buzzer_synth: t=17250 мс  нота 330 Гц
-I (18031) buzzer_synth: t=17750 мс  нота 330 Гц
-I (19031) buzzer_synth: Демо перервано: грає синтезатор
-I (19081) buzzer_synth: t=18800 мс  нота 262 Гц
-I (19431) buzzer_synth: t=19150 мс  нота 262 Гц
-I (19881) buzzer_synth: t=19600 мс  нота 294 Гц
-I (20231) buzzer_synth: t=19950 мс  нота 330 Гц
-I (21381) buzzer_synth: Зіграно: C C D E
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0a9f8h ( 43512) map
+I (94) esp_image: segment 1: paddr=0001aa20 vaddr=3fc90900 size=0326ch ( 12908) load
+I (97) esp_image: segment 2: paddr=0001dc94 vaddr=40374000 size=02384h (  9092) load
+I (103) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=146f8h ( 83704) map
+I (124) esp_image: segment 4: paddr=00034720 vaddr=40376384 size=0a4dch ( 42204) load
+I (134) esp_image: segment 5: paddr=0003ec04 vaddr=50000000 size=00024h (    36) load
+I (139) boot: Loaded app from partition at offset 0x10000
+I (140) boot: Disabling RNG early entropy source...
+I (151) cpu_start: Multicore app
+I (160) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (161) cpu_start: Pro cpu start user code
+I (161) cpu_start: cpu freq: 160000000 Hz
+I (162) app_init: Application information:
+I (166) app_init: Project name:     module3_lesson3
+I (171) app_init: App version:      9b2ae5f-dirty
+I (175) app_init: Compile time:     Nov  1 2026 18:53:03
+I (180) app_init: ELF file SHA256:  514469873...
+I (184) app_init: ESP-IDF:          v6.1
+I (188) efuse_init: Min chip rev:     v0.0
+I (192) efuse_init: Max chip rev:     v0.99 
+I (196) efuse_init: Chip rev:         v0.2
+I (200) heap_init: Initializing. RAM available for dynamic allocation:
+I (206) heap_init: At 3FC946D0 len 00055040 (340 KiB): RAM
+I (211) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (216) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (221) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (228) spi_flash: detected chip: boya
+I (230) spi_flash: flash io: dio
+W (233) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (246) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (252) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (259) main_task: Started on CPU0
+I (279) main_task: Calling app_main()
+I (279) buzzer_synth: Синтезатор на 3 клавіші (C/D/E на GPIO5/6/7), зумер на GPIO2, тік 50 мс
+I (279) buzzer_synth: app_main() завершено; таймер працює далі
+I (289) main_task: Returned from app_main()
+I (329) buzzer_synth: Демо, прохід 1: Jingle Bells
+I (329) buzzer_synth: t=50 мс  нота 330 Гц
+I (829) buzzer_synth: t=550 мс  нота 330 Гц
+I (1329) buzzer_synth: t=1050 мс  нота 330 Гц
+I (2329) buzzer_synth: t=2050 мс  нота 330 Гц
+I (2829) buzzer_synth: t=2550 мс  нота 330 Гц
+I (3329) buzzer_synth: t=3050 мс  нота 330 Гц
+I (4329) buzzer_synth: t=4050 мс  нота 330 Гц
+I (4829) buzzer_synth: t=4550 мс  нота 392 Гц
+I (5329) buzzer_synth: t=5050 мс  нота 262 Гц
+I (6079) buzzer_synth: t=5800 мс  нота 294 Гц
+I (6329) buzzer_synth: t=6050 мс  нота 330 Гц
+I (10329) buzzer_synth: Демо дограно за 200 тіків, найдовший тік 378 мкс. Синтезатор готовий: кнопки C/D/E на GPIO5/6/7

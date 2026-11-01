@@ -1,10 +1,7 @@
-#include <fcntl.h>
 #include <inttypes.h>
-#include <unistd.h>
 
 #include "driver/gpio.h"
 #include "driver/ledc.h"
-#include "driver/usb_serial_jtag.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_timer.h"
@@ -27,7 +24,6 @@ static const char       s_key_names[SYNTH_KEYS] = { 'C', 'D', 'E' };
 
 #define TICK_US         (PLAYER_TICK_MS * 1000)
 #define HEARTBEAT_TICKS (500 / PLAYER_TICK_MS)
-#define KEY_TAP_TICKS   (200 / PLAYER_TICK_MS)
 #define SEQ_IDLE_TICKS  (1000 / PLAYER_TICK_MS)
 
 static const char *TAG = "buzzer_synth";
@@ -39,7 +35,6 @@ static uint32_t s_pass;
 static uint32_t s_pass_start;
 static int64_t  s_max_tick_us;
 static int      s_led_level;
-static bool     s_replay_request;
 static int      s_synth_current = -1;
 static char     s_seq[96];
 static size_t   s_seq_len;
@@ -124,52 +119,6 @@ static void heartbeat_init(void)
     ESP_ERROR_CHECK(gpio_set_level(HEARTBEAT_PIN, 0));
 }
 
-static bool s_usb_console_ok;
-
-static void console_init(void)
-{
-
-    int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
-    if (flags >= 0) {
-        fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK);
-    }
-
-    usb_serial_jtag_driver_config_t cfg = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
-    esp_err_t err = usb_serial_jtag_driver_install(&cfg);
-    s_usb_console_ok = (err == ESP_OK);
-    if (!s_usb_console_ok) {
-        ESP_LOGW(TAG, "Драйвер USB-Serial-JTAG не встановлено (%s)", esp_err_to_name(err));
-    }
-}
-
-static void console_handle(const uint8_t *buf, int n)
-{
-    for (int i = 0; i < n; i++) {
-        switch (buf[i]) {
-        case 'c': case 'C': synth_press(&s_synth, 0, KEY_TAP_TICKS); break;
-        case 'd': case 'D': synth_press(&s_synth, 1, KEY_TAP_TICKS); break;
-        case 'e': case 'E': synth_press(&s_synth, 2, KEY_TAP_TICKS); break;
-        case 'p': case 'P': s_replay_request = true; break;
-        default: break;
-        }
-    }
-}
-
-static void console_poll(void)
-{
-    uint8_t buf[16];
-    int n = read(STDIN_FILENO, buf, sizeof buf);
-    if (n > 0) {
-        console_handle(buf, n);
-    }
-    if (s_usb_console_ok) {
-        n = usb_serial_jtag_read_bytes(buf, sizeof buf, 0);
-        if (n > 0) {
-            console_handle(buf, n);
-        }
-    }
-}
-
 static void flush_sequence(void)
 {
     if (s_seq_len > 0) {
@@ -211,7 +160,7 @@ static void synth_step(uint8_t held)
     if (s_seq_len == 0) {
         return;
     }
-    if (cur < 0 && !synth_has_input(&s_synth, held)) {
+    if (cur < 0 && !synth_has_input(held)) {
         if (++s_idle_ticks >= SEQ_IDLE_TICKS) {
             flush_sequence();
         }
@@ -227,22 +176,18 @@ static void on_tick(void *arg)
     s_ticks++;
 
     uint8_t held = keys_read();
-    console_poll();
-    bool want_synth = synth_has_input(&s_synth, held);
+    bool want_synth = synth_has_input(held);
 
     if (s_ticks == 1) {
         demo_start();
     } else if (player_is_playing(&s_player) && want_synth) {
         player_stop(&s_player);
         ESP_LOGI(TAG, "Демо перервано: грає синтезатор");
-    } else if (s_replay_request && !want_synth) {
-        s_replay_request = false;
-        demo_start();
     } else if (player_is_playing(&s_player)) {
         if (!player_tick(&s_player)) {
             ESP_LOGI(TAG, "Демо дограно за %" PRIu32 " тіків, найдовший тік %" PRId64 " мкс. "
-                     "Синтезатор готовий: кнопки C/D/E або клавіші c, d, e; p — демо",
-                     s_ticks - s_pass_start, s_max_tick_us);
+                     "Синтезатор готовий: кнопки C/D/E на GPIO%d/%d/%d",
+                     s_ticks - s_pass_start, s_max_tick_us, s_key_pins[0], s_key_pins[1], s_key_pins[2]);
         }
     } else {
         synth_step(held);
@@ -267,7 +212,6 @@ void app_main(void)
     buzzer_init();
     keys_init();
     heartbeat_init();
-    console_init();
 
     player_output_t out = {
         .tone_on  = buzzer_tone_on,
