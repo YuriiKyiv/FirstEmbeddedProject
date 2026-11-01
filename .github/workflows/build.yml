@@ -70,3 +70,38 @@ jobs:
           path: ${{ matrix.module }}/artifact/
           if-no-files-found: error
           retention-days: 30
+
+  build-idf:
+    name: build (module3/lesson3, ESP-IDF)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Test note player on host
+        run: sh module3/lesson3/tests/run.sh
+
+      - name: Build with ESP-IDF
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1
+          target: esp32s3
+          path: module3/lesson3
+
+      - name: Collect firmware files
+        working-directory: module3/lesson3
+        run: |
+          mkdir -p artifact
+          cp build/module3_lesson3.bin                    artifact/
+          cp build/module3_lesson3.elf                    artifact/
+          cp build/bootloader/bootloader.bin              artifact/
+          cp build/partition_table/partition-table.bin    artifact/
+          ls -l artifact
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-idf-module3-lesson3-${{ github.sha }}
+          path: module3/lesson3/artifact/
+          if-no-files-found: error
+          retention-days: 30

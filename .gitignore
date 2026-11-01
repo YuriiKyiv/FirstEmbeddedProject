@@ -32,6 +32,9 @@ build/
 flasher_args.json # Generated in build directory
 sdkconfig.old
 sdkconfig
+# PlatformIO ESP-IDF: generated per environment, e.g. sdkconfig.esp32-s3
+sdkconfig.*
+!sdkconfig.defaults
 
 # ESP-IDF dependencies
 # For older versions or manual component management
@@ -79,3 +82,7 @@ Desktop.ini
 *.workspace # General workspace files, can be from various tools
 *.suo       # Visual Studio Solution User Options
 *.sln.docstates # Visual Studio
+
+# oh-my-claudecode session state and clangd cache
+.omc/
+.cache/
