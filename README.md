@@ -10,7 +10,7 @@
 | module2, урок 30 | STM32F411: blink через `setup()`/`loop()` в `app.c` | [Інструкція та результати](module2/lesson30/README.md) |
 | module3, урок 2 (3.2) | Калібрування ADC: RAW, ручна та калібрована напруги, похибка | [Інструкція та результати](module3/lesson2/README.md) |
 | module3, урок 3 (3.3) | ESP-IDF LEDC: синтезатор C/D/E на зумері та неблокуючий демо-плеєр, тік 50 мс | [Інструкція та результати](module3/lesson3/README.md) |
-| module4, урок 7 (4.7) | ESP-IDF: метеостанція-логер — BME280, DS1307 і SSD1306 на одній шині I2C, меню на енкодері, зумер, команди по UART | [Код](module4/lesson7) |
+| module4, урок 7 (4.7) | ESP-IDF: метеостанція-логер — BME280, DS1307 і SSD1306 на одній шині I2C, меню на енкодері, зумер, команди по UART | [Код](module4/lesson7) · [фігура шини I2C](module4/lesson7/docs/figure/i2c-figure.png) |
 
 ## Збирання
 
